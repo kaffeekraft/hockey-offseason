@@ -27,6 +27,22 @@ Dann im Browser: `http://localhost:8000/trainingsplan.html`
 
 **`Offseason Trainingsplan – Hobby Eishockey.md`** – Die inhaltliche Grundlage (Trainingsplan in Prosa/Markdown), aus der die HTML-Seite erstellt wurde.
 
+## Deployment
+
+Die Seite ist auf **GitHub Pages** veröffentlicht:
+
+- **URL**: https://kaffeekraft.github.io/hockey-offseason/trainingsplan.html
+- **Repository**: https://github.com/kaffeekraft/hockey-offseason
+- **Branch**: `master`, Root-Verzeichnis (`/`)
+
+Änderungen werden nach einem `git push` automatisch von GitHub Pages neu gebaut (ca. 1-2 Minuten).
+
+```bash
+git add trainingsplan.html
+git commit -m "Beschreibung der Änderung"
+git push
+```
+
 ## Technische Details
 
 - Vanilla HTML/CSS/JavaScript, keine Frameworks oder Dependencies
