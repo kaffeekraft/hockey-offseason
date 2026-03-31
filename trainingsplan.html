@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🏒 Eishockey Offseason Training</title>
+  <style>
+    :root {
+      --blue:        #1A5276;
+      --blue-light:  #D6EAF8;
+      --blue-mid:    #2E86C1;
+      --orange:      #CA6F1E;
+      --orange-light:#FDEBD0;
+      --orange-mid:  #E67E22;
+      --green:       #1A7A4A;
+      --green-light: #D5F5E3;
+      --green-mid:   #27AE60;
+      --purple:      #6C3483;
+      --purple-light:#F4ECF7;
+      --purple-mid:  #8E44AD;
+      --slate:       #2C3E50;
+      --gray:        #ECF0F1;
+      --mid-gray:    #95A5A6;
+      --dark-gray:   #717D7E;
+      --white:       #ffffff;
+      --red:         #C0392B;
+      --card-radius: 12px;
+      --shadow:      0 2px 8px rgba(0,0,0,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #F0F3F4;
+      color: var(--slate);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* ── TOP HEADER ──────────────────────────────── */
+    .top-header {
+      background: var(--slate);
+      color: white;
+      padding: 14px 16px 10px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .top-header p {
+      font-size: 11px;
+      opacity: 0.65;
+      margin-top: 2px;
+    }
+
+    /* ── DAY TABS ────────────────────────────────── */
+    .tabs-wrap {
+      background: var(--white);
+      position: sticky;
+      top: 62px;
+      z-index: 99;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .tabs-wrap::-webkit-scrollbar { display: none; }
+    .tabs {
+      display: flex;
+      min-width: max-content;
+      padding: 0 8px;
+    }
+    .tab {
+      border: none;
+      background: none;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mid-gray);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .tab span.dot {
+      display: block;
+      font-size: 9px;
+      font-weight: 400;
+      opacity: 0.7;
+      margin-top: 1px;
+    }
+    .tab.active { color: var(--slate); border-bottom-color: currentColor; }
+    .tab.blue.active   { color: var(--blue); border-bottom-color: var(--blue); }
+    .tab.orange.active { color: var(--orange); border-bottom-color: var(--orange); }
+    .tab.green.active  { color: var(--green); border-bottom-color: var(--green); }
+    .tab.purple.active { color: var(--purple); border-bottom-color: var(--purple); }
+
+    /* ── DAY SECTIONS ────────────────────────────── */
+    .day-section { display: none; padding: 16px 12px 0; }
+    .day-section.active { display: block; }
+
+    /* ── DAY HERO CARD ───────────────────────────── */
+    .day-hero {
+      border-radius: var(--card-radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .day-hero .label {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.75;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .day-hero h2 { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .day-hero .sub {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 5px;
+    }
+    .day-hero .badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .hero-blue   { background: linear-gradient(135deg, #1A5276, #2E86C1); }
+    .hero-orange { background: linear-gradient(135deg, #784212, #CA6F1E); }
+    .hero-green  { background: linear-gradient(135deg, #145A32, #27AE60); }
+    .hero-purple { background: linear-gradient(135deg, #4A235A, #8E44AD); }
+
+    /* ── INFO BOXES ──────────────────────────────── */
+    .info-box {
+      border-radius: var(--card-radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .info-box .title {
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .info-box p { line-height: 1.5; color: var(--slate); }
+
+    .box-green  { background: var(--green-light); }
+    .box-green .title  { color: var(--green); }
+    .box-orange { background: var(--orange-light); }
+    .box-orange .title { color: var(--orange); }
+    .box-blue   { background: var(--blue-light); }
+    .box-blue .title   { color: var(--blue); }
+    .box-red    { background: #FDEDEC; }
+    .box-red .title    { color: var(--red); }
+    .box-gray   { background: var(--gray); }
+    .box-gray .title   { color: var(--dark-gray); }
+
+    /* ── SECTION HEADING ─────────────────────────── */
+    .section-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin: 16px 4px 8px;
+    }
+
+    /* ── EXERCISE CARD ───────────────────────────── */
+    .exercise-card {
+      background: var(--white);
+      border-radius: var(--card-radius);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .exercise-header {
+      display: flex;
+      align-items: center;
+      padding: 13px 14px;
+      cursor: pointer;
+      gap: 12px;
+      user-select: none;
+    }
+    .exercise-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .num-blue   { background: var(--blue-mid); }
+    .num-orange { background: var(--orange-mid); }
+    .num-purple { background: var(--purple-mid); }
+
+    .exercise-title { flex: 1; }
+    .exercise-title .name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .exercise-title .meta {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .meta-blue   { color: var(--blue-mid); }
+    .meta-orange { color: var(--orange-mid); }
+    .meta-purple { color: var(--purple-mid); }
+
+    .chevron {
+      font-size: 18px;
+      color: var(--mid-gray);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .exercise-card.open .chevron { transform: rotate(180deg); }
+
+    .exercise-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--gray);
+    }
+    .exercise-card.open .exercise-body { display: block; }
+
+    .exercise-body .tip {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--dark-gray);
+      padding-top: 10px;
+    }
+    .exercise-body .tip strong { color: var(--slate); }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      background: #FF0000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .yt-btn:hover { opacity: 0.85; }
+    .yt-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── INTERVAL VISUALIZER ─────────────────────── */
+    .interval-card {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .interval-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .interval-card .desc {
+      font-size: 12px;
+      color: var(--mid-gray);
+      margin-bottom: 12px;
+    }
+    .interval-bar-wrap {
+      display: flex;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      gap: 2px;
+      margin-bottom: 8px;
+    }
+    .interval-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      border-radius: 4px;
+    }
+    .seg-work { background: var(--orange-mid); }
+    .seg-rest { background: var(--gray); color: var(--mid-gray); }
+
+    .interval-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--dark-gray);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .reps-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .rep-chip {
+      background: var(--orange-light);
+      color: var(--orange);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ── OPTION CARDS (Samstag) ──────────────────── */
+    .option-card {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--orange-mid);
+    }
+    .option-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+    .option-card p { font-size: 13px; line-height: 1.55; color: var(--dark-gray); }
+    .option-card.option-b { border-left-color: var(--blue-mid); }
+    .option-card.option-b h3 { color: var(--blue-mid); }
+
+    /* ── REST DAY ────────────────────────────────── */
+    .rest-item {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .rest-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .rest-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .rest-item p { font-size: 12px; color: var(--dark-gray); line-height: 1.5; }
+
+    /* ── PROGRESSIVE ANKLE ───────────────────────── */
+    .prog-row {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .prog-week {
+      background: var(--orange-light);
+      color: var(--orange);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      min-width: 60px;
+      flex-shrink: 0;
+    }
+    .prog-text { font-size: 13px; color: var(--dark-gray); line-height: 1.45; }
+
+    /* ── HF INFO ─────────────────────────────────── */
+    .hf-bar-wrap {
+      display: flex;
+      height: 24px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .hf-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .page-footer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--slate);
+      color: white;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-style: italic;
+      opacity: 0.9;
+      z-index: 50;
+    }
+
+    /* ── WEEK OVERVIEW ───────────────────────────── */
+    .week-row {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .week-row:active { transform: scale(0.98); }
+    .week-day-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+    }
+    .week-row .winfo { flex: 1; }
+    .week-row .winfo h3 { font-size: 14px; font-weight: 700; }
+    .week-row .winfo p { font-size: 11px; color: var(--mid-gray); margin-top: 2px; }
+    .week-arrow { color: var(--mid-gray); font-size: 16px; }
+
+    @media (min-width: 480px) {
+      .day-section { max-width: 540px; margin: 0 auto; padding: 16px 16px 0; }
+    }
+
+    /* ── WEIGHT TRACKER ─────────────────────── */
+    .weight-tracker {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gray);
+    }
+    .weight-tracker-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--mid-gray);
+      margin-bottom: 8px;
+    }
+    .weight-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .weight-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 2px solid var(--gray);
+      background: var(--white);
+      color: var(--slate);
+      font-size: 22px;
+      font-weight: 300;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: all 0.12s;
+    }
+    .weight-btn:active { background: var(--slate); color: white; border-color: var(--slate); }
+    .weight-input {
+      width: 72px;
+      height: 36px;
+      border: 2px solid var(--gray);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--slate);
+      background: white;
+      -moz-appearance: textfield;
+    }
+    .weight-input:focus { outline: none; border-color: var(--blue-mid); }
+    .weight-input::-webkit-outer-spin-button,
+    .weight-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .weight-unit {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--mid-gray);
+      flex-shrink: 0;
+    }
+    .weight-save-btn {
+      margin-left: auto;
+      background: var(--green-mid);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.12s;
+    }
+    .weight-save-btn:active { opacity: 0.6; }
+    .weight-history {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-height: 20px;
+    }
+    .history-chip {
+      background: var(--gray);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: var(--dark-gray);
+    }
+    .history-chip .hw { font-weight: 700; color: var(--slate); }
+    .history-chip.latest {
+      background: var(--green-light);
+    }
+    .history-chip.latest .hw { color: var(--green); }
+    .save-toast {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s;
+      margin-left: 4px;
+    }
+    .save-toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="top-header">
+  <h1>🏒 Eishockey Offseason Training</h1>
+  <p>45 J. · 96 kg · Ziel: Schneller werden</p>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-day="overview" onclick="showDay('overview')">📋<span class="dot">Übersicht</span></button>
+    <button class="tab blue"   data-day="mo"       onclick="showDay('mo')">Mo<span class="dot">Kraft</span></button>
+    <button class="tab orange" data-day="di"       onclick="showDay('di')">Di<span class="dot">Rollen</span></button>
+    <button class="tab green"  data-day="mi"       onclick="showDay('mi')">Mi<span class="dot">Erholung</span></button>
+    <button class="tab purple" data-day="do"       onclick="showDay('do')">Do<span class="dot">Kraft</span></button>
+    <button class="tab orange" data-day="fr"       onclick="showDay('fr')">Fr<span class="dot">Rollen</span></button>
+    <button class="tab orange" data-day="sa"       onclick="showDay('sa')">Sa<span class="dot">Rollen</span></button>
+    <button class="tab green"  data-day="so"       onclick="showDay('so')">So<span class="dot">Ruhe</span></button>
+  </div>
+</div>
+
+
+<!-- ══════════ ÜBERSICHT ══════════ -->
+<div id="overview" class="day-section active">
+  <div class="day-hero hero-blue" style="background:linear-gradient(135deg,#1B2631,#2C3E50)">
+    <div class="label">Wochenplan</div>
+    <h2>Offseason Übersicht</h2>
+    <div class="sub">3 Säulen: Kraft · Rollen-Intervalle · Regeneration</div>
+    <div class="badges">
+      <span class="badge">💪 2× Kraft</span>
+      <span class="badge">🚴 2–3× Rollen</span>
+      <span class="badge">🌿 1× Erholung</span>
+    </div>
+  </div>
+
+  <div class="week-row" onclick="showDay('mo')">
+    <div class="week-day-badge" style="background:#1A5276">Mo</div>
+    <div class="winfo"><h3>Kraft – Beine &amp; Explosivität</h3><p>💪 Einheit A · ca. 50 Min.</p></div>
+    <div class="week-arrow">›</div>
+  </div>
+  <div class="week-row" onclick="showDay('di')">
+    <div class="week-day-badge" style="background:#CA6F1E">Di</div>
+    <div class="winfo"><h3>Rollen – Kurz-Intervalle</h3><p>🚴 10–15 Sek. Vollgas · ca. 35 Min.</p></div>
+    <div class="week-arrow">›</div>
+  </div>
+  <div class="week-row" onclick="showDay('mi')">
+    <div class="week-day-badge" style="background:#1A7A4A">Mi</div>
+    <div class="winfo"><h3>Aktive Erholung – oder frei</h3><p>🌿 Leicht bewegen oder Pause</p></div>
+    <div class="week-arrow">›</div>
+  </div>
+  <div class="week-row" onclick="showDay('do')">
+    <div class="week-day-badge" style="background:#6C3483">Do</div>
+    <div class="winfo"><h3>Kraft – Rumpf &amp; Oberkörper</h3><p>💪 Einheit B · ca. 50 Min.</p></div>
+    <div class="week-arrow">›</div>
+  </div>
+  <div class="week-row" onclick="showDay('fr')">
+    <div class="week-day-badge" style="background:#CA6F1E">Fr</div>
+    <div class="winfo"><h3>Rollen – Länger-Intervalle</h3><p>🚴 3–4 Min. bei 85–90% HF · ca. 45 Min.</p></div>
+    <div class="week-arrow">›</div>
+  </div>
+  <div class="week-row" onclick="showDay('sa')">
+    <div class="week-day-badge" style="background:#CA6F1E">Sa</div>
+    <div class="winfo"><h3>Rollen – Intervalle oder locker</h3><p>🚴 Je nach Energie · 30–45 Min.</p></div>
+    <div class="week-arrow">›</div>
+  </div>
+  <div class="week-row" onclick="showDay('so')">
+    <div class="week-day-badge" style="background:#1A7A4A">So</div>
+    <div class="winfo"><h3>Ruhe &amp; Regeneration</h3><p>😴 Pflichtpause · Schlaf priorisieren</p></div>
+    <div class="week-arrow">›</div>
+  </div>
+
+  <div class="info-box box-orange" style="margin-top:14px">
+    <div class="title">⚡ Täglich (jeden Tag!)</div>
+    <p>5 Min. einbeiniger Stand auf dem Balance-Trainer – Sprunggelenk-Progression nach Wadenbeinbruch</p>
+  </div>
+  <div class="info-box box-red">
+    <div class="title">⚠️ Wichtig</div>
+    <p>Schmerz = sofort stoppen. Leichtes Muskelbrennen ist OK, Gelenkschmerz NICHT.</p>
+  </div>
+</div>
+
+
+<!-- ══════════ MONTAG ══════════ -->
+<div id="mo" class="day-section">
+  <div class="day-hero hero-blue">
+    <div class="label">Montag · Einheit A</div>
+    <h2>Kraft</h2>
+    <div class="sub">Beine &amp; Explosivität</div>
+    <div class="badges">
+      <span class="badge">💪 5 Übungen</span>
+      <span class="badge">⏱ ca. 50 Min.</span>
+      <span class="badge">🏒 Eishockey-spezifisch</span>
+    </div>
+  </div>
+
+  <div class="info-box box-green">
+    <div class="title">⚡ Aufwärmen – 10 Min.</div>
+    <p>Hip 90/90 · Couch Stretch · einbeiniger Balance-Stand · locker die Hüfte mobilisieren</p>
+  </div>
+  <div class="info-box box-red">
+    <div class="title">⚠️ Sprunggelenk</div>
+    <p><strong>Wo. 1–3:</strong> Calf Raise beidbeinig → einbeinig · Balance-Stand flach &amp; stabil<br>
+       <strong>Wo. 4–6:</strong> Einbeinig auf Balance-Trainer · leichte Seitsprünge<br>
+       <strong>Wo. 7–10:</strong> Plyometrische Landungen · Richtungswechsel</p>
+  </div>
+
+  <div class="section-heading">Übungen</div>
+
+  <!-- 1. Goblet Squat -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-blue">1</div>
+      <div class="exercise-title">
+        <div class="name">Goblet Squat</div>
+        <div class="meta meta-blue">3 Sätze × 10 Wdh. · Kettlebell</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Aufwärmen &amp; Technik.</strong> Kettlebell vor der Brust halten (Horns greifen).
+        Füße schulterbreit, Zehen leicht auswärts. Tief in die Hocke – <strong>Knie über die Zehen</strong>,
+        Brust hoch, Rücken gerade. Langsam runter, explosiv hoch.
+      </p>
+      <div class="weight-tracker" onclick="event.stopPropagation()">
+        <div class="weight-tracker-label">⚖️ Gewicht tracken <span class="save-toast" id="toast-goblet-squat">✓ Gespeichert</span></div>
+        <div class="weight-row">
+          <button class="weight-btn" onclick="adjustWeight('goblet-squat', -2)">−</button>
+          <input class="weight-input" type="number" id="w-goblet-squat" step="2" min="0" placeholder="—">
+          <button class="weight-btn" onclick="adjustWeight('goblet-squat', 2)">+</button>
+          <span class="weight-unit">kg</span>
+          <button class="weight-save-btn" onclick="saveWeight('goblet-squat')">✓ Speichern</button>
+        </div>
+        <div class="weight-history" id="hist-goblet-squat"></div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=goblet+squat+kettlebell+tutorial+deutsch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. Bulgarian Split Squat -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-blue">2</div>
+      <div class="exercise-title">
+        <div class="name">Bulgarian Split Squat</div>
+        <div class="meta meta-blue">4 Sätze × 8 Wdh./Seite · Langhantel oder Dumbbell</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Explosiv hoch, langsam runter.</strong> Hinteres Bein auf einer Bank. Vorderes Bein tief
+        in die Knie – Oberschenkel mindestens parallel. Knie zeigt in Zehen-Richtung, nicht nach innen.
+        Die Kraft kommt ausschließlich vom vorderen Bein. Rücken gerade.
+      </p>
+      <div class="weight-tracker" onclick="event.stopPropagation()">
+        <div class="weight-tracker-label">⚖️ Gewicht tracken <span class="save-toast" id="toast-bulgarian-split">✓ Gespeichert</span></div>
+        <div class="weight-row">
+          <button class="weight-btn" onclick="adjustWeight('bulgarian-split', -2.5)">−</button>
+          <input class="weight-input" type="number" id="w-bulgarian-split" step="2.5" min="0" placeholder="—">
+          <button class="weight-btn" onclick="adjustWeight('bulgarian-split', 2.5)">+</button>
+          <span class="weight-unit">kg</span>
+          <button class="weight-save-btn" onclick="saveWeight('bulgarian-split')">✓ Speichern</button>
+        </div>
+        <div class="weight-history" id="hist-bulgarian-split"></div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=bulgarian+split+squat+richtige+ausfuehrung+deutsch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. Duck Walk -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-blue">3</div>
+      <div class="exercise-title">
+        <div class="name">Low Walk (Duck Walk)</div>
+        <div class="meta meta-blue">3 Sätze × 10 m · Kettlebell beidarmig</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Tief bleiben!</strong> Kettlebell zwischen den Beinen oder vor der Brust halten.
+        In der tiefen Hocke vorwärts laufen – <strong>Knie immer über die Zehen</strong>.
+        Nie aufrichten. Simuliert die Skatingstance im Eishockey.
+      </p>
+      <div class="weight-tracker" onclick="event.stopPropagation()">
+        <div class="weight-tracker-label">⚖️ Gewicht tracken <span class="save-toast" id="toast-duck-walk">✓ Gespeichert</span></div>
+        <div class="weight-row">
+          <button class="weight-btn" onclick="adjustWeight('duck-walk', -2)">−</button>
+          <input class="weight-input" type="number" id="w-duck-walk" step="2" min="0" placeholder="—">
+          <button class="weight-btn" onclick="adjustWeight('duck-walk', 2)">+</button>
+          <span class="weight-unit">kg</span>
+          <button class="weight-save-btn" onclick="saveWeight('duck-walk')">✓ Speichern</button>
+        </div>
+        <div class="weight-history" id="hist-duck-walk"></div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=duck+walk+squat+walk+kettlebell+tutorial" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 4. Box Jump -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-blue">4</div>
+      <div class="exercise-title">
+        <div class="name">Box Jump / Broad Jump</div>
+        <div class="meta meta-blue">4 Sätze × 5 Wdh. · Körpergewicht</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Plyometrie – weiche Landung!</strong> Aus leichter Hocke explosiv abdrücken, Arme
+        schwingen mit. Landen mit gebeugten Knien, leise wie eine Katze. Knie nicht nach innen.
+        Lieber niedrige Box sicher meistern als hohe Box riskieren.
+      </p>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=box+jump+tutorial+technik+richtig+ausführen" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 5. Single Leg Calf Raise -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-blue">5</div>
+      <div class="exercise-title">
+        <div class="name">Single Leg Calf Raise</div>
+        <div class="meta meta-blue">3 Sätze × 15 Wdh./Seite · Stufe oder Boden</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Sprunggelenk-Rehab – langsam &amp; kontrolliert.</strong> Am Anfang beidbeinig,
+        erst wenn sicher auf einbeinig umsteigen. Ganz oben kurz halten, ganz unten dehnen.
+        An einer Wand festhalten ist OK. <strong>Gelenkschmerz = sofort aufhören.</strong>
+      </p>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=single+leg+calf+raise+wadenheben+sprunggelenk+rehab" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <div class="info-box box-orange" style="margin-top:8px">
+    <div class="title">⚡ Danach – 5 Min.</div>
+    <p>Einbeiniger Stand auf Balance-Trainer (Sprunggelenk-Progression)</p>
+  </div>
+</div>
+
+
+<!-- ══════════ DIENSTAG ══════════ -->
+<div id="di" class="day-section">
+  <div class="day-hero hero-orange">
+    <div class="label">Dienstag</div>
+    <h2>Rollen-Trainer</h2>
+    <div class="sub">Kurz-Intervalle – Eishockey-Shifts simulieren</div>
+    <div class="badges">
+      <span class="badge">🚴 10–12 Intervalle</span>
+      <span class="badge">⏱ ca. 30–35 Min.</span>
+      <span class="badge">🔥 High Intensity</span>
+    </div>
+  </div>
+
+  <div class="info-box box-gray">
+    <div class="title">📱 Vorbereitung</div>
+    <p>MyWoosh öffnen · FTP-Wert prüfen · ERG-Modus aktivieren · Getränk bereitstellen</p>
+  </div>
+
+  <div class="info-box box-blue">
+    <div class="title">💡 MyWoosh-Tipp</div>
+    <p>Workout: <strong>VO2max- oder Sprint-Intervalle</strong> wählen. Keinen kompletten Rennradplan starten – einzelne Workouts nutzen und Gesamtplan selbst steuern.</p>
+  </div>
+
+  <div class="section-heading">Intervall-Struktur</div>
+
+  <div class="interval-card">
+    <h3>10–15 Sek. Vollgas / 50 Sek. locker</h3>
+    <div class="desc">Simuliert typische Shift-Längen im Eishockey</div>
+    <div class="interval-bar-wrap">
+      <div class="interval-seg seg-work" style="flex:12">💥 12s</div>
+      <div class="interval-seg seg-rest" style="flex:50">💤 50s</div>
+    </div>
+    <div class="interval-legend">
+      <span><span class="legend-dot" style="background:#E67E22"></span>Vollgas (&gt;95% HFmax)</span>
+      <span><span class="legend-dot" style="background:#ECF0F1;border:1px solid #bbb"></span>Locker (erholen)</span>
+    </div>
+    <div class="reps-row">
+      <span class="rep-chip">10–12 Wiederholungen</span>
+      <span class="rep-chip">≈ 10–12 Min. aktiv</span>
+    </div>
+  </div>
+
+  <div class="info-box box-orange">
+    <div class="title">🎯 Intensität</div>
+    <p><strong>Vollgas</strong> = absolutes Maximum, alles rausgeben.<br>
+    <strong>Pause</strong> = wirklich locker drehen, erholen.<br>
+    Ziel: Schnellkraft &amp; kurze Erholung trainieren.</p>
+  </div>
+
+  <div class="info-box box-green">
+    <div class="title">⚡ Danach – 5 Min.</div>
+    <p>Einbeiniger Stand auf Balance-Trainer (Sprunggelenk-Progression)</p>
+  </div>
+</div>
+
+
+<!-- ══════════ MITTWOCH ══════════ -->
+<div id="mi" class="day-section">
+  <div class="day-hero hero-green">
+    <div class="label">Mittwoch</div>
+    <h2>Aktive Erholung</h2>
+    <div class="sub">Oder komplett frei – heute kein Leistungsdruck</div>
+    <div class="badges">
+      <span class="badge">🌿 Leichte Bewegung</span>
+      <span class="badge">😴 Oder Pause</span>
+    </div>
+  </div>
+
+  <div class="info-box box-green">
+    <div class="title">💚 Heute gilt</div>
+    <p>Der Körper wächst in der Ruhe, nicht im Training. Heute regenerierst du – das ist genauso wichtig wie das Training.</p>
+  </div>
+
+  <div class="section-heading">Optionen für heute</div>
+
+  <div class="rest-item">
+    <div class="rest-icon">🚶</div>
+    <div>
+      <h3>Spazieren gehen</h3>
+      <p>20–30 Min. lockeres Gehen. Hält den Kreislauf aktiv ohne den Körper zu belasten.</p>
+    </div>
+  </div>
+  <div class="rest-item">
+    <div class="rest-icon">🧘</div>
+    <div>
+      <h3>Mobilität / Stretching</h3>
+      <p>10–15 Min. Hip 90/90, Couch Stretch, Hüftöffner. Keine Intensität – nur entspannen.</p>
+    </div>
+  </div>
+  <div class="rest-item">
+    <div class="rest-icon">😴</div>
+    <div>
+      <h3>Einfach freinehmen</h3>
+      <p>Komplett pausieren ist auch eine Option. Schlafen gehen früher als sonst.</p>
+    </div>
+  </div>
+
+  <div class="info-box box-orange" style="margin-top:6px">
+    <div class="title">⚡ Täglich nicht vergessen</div>
+    <p>5 Min. einbeiniger Stand auf dem Balance-Trainer – auch heute kurz einbauen</p>
+  </div>
+</div>
+
+
+<!-- ══════════ DONNERSTAG ══════════ -->
+<div id="do" class="day-section">
+  <div class="day-hero hero-purple">
+    <div class="label">Donnerstag · Einheit B</div>
+    <h2>Kraft</h2>
+    <div class="sub">Rumpf, Stabilität &amp; Oberkörper</div>
+    <div class="badges">
+      <span class="badge">💪 6 Übungen</span>
+      <span class="badge">⏱ ca. 50 Min.</span>
+      <span class="badge">🏒 Rumpf &amp; Schussstärke</span>
+    </div>
+  </div>
+
+  <div class="info-box box-green">
+    <div class="title">⚡ Aufwärmen – 10 Min.</div>
+    <p>Hip 90/90 · Couch Stretch · einbeiniger Balance-Stand · Hüfte mobilisieren</p>
+  </div>
+
+  <div class="section-heading">Übungen</div>
+
+  <!-- 1. Romanian Deadlift -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-purple">1</div>
+      <div class="exercise-title">
+        <div class="name">Romanian Deadlift</div>
+        <div class="meta meta-purple">4 Sätze × 8 Wdh. · Langhantel</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Hüfte zurück, Rücken gerade.</strong> Aus dem Stand die Hüfte nach hinten schieben –
+        wie gegen eine Wand hinter dir. Hantel nah am Körper führen, Knie leicht gebeugt.
+        Spüre die Dehnung in der Rückseite des Oberschenkels. Kontrolliert runter, aus der Hüfte hochdrücken.
+      </p>
+      <div class="weight-tracker" onclick="event.stopPropagation()">
+        <div class="weight-tracker-label">⚖️ Gewicht tracken <span class="save-toast" id="toast-rdl">✓ Gespeichert</span></div>
+        <div class="weight-row">
+          <button class="weight-btn" onclick="adjustWeight('rdl', -2.5)">−</button>
+          <input class="weight-input" type="number" id="w-rdl" step="2.5" min="0" placeholder="—">
+          <button class="weight-btn" onclick="adjustWeight('rdl', 2.5)">+</button>
+          <span class="weight-unit">kg</span>
+          <button class="weight-save-btn" onclick="saveWeight('rdl')">✓ Speichern</button>
+        </div>
+        <div class="weight-history" id="hist-rdl"></div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=romanian+deadlift+RDL+technik+anleitung+deutsch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. Kettlebell Swing -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-purple">2</div>
+      <div class="exercise-title">
+        <div class="name">Kettlebell Swing</div>
+        <div class="meta meta-purple">4 Sätze × 12 Wdh. · Kettlebell</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Hüftkraft &amp; Explosivität.</strong> Die Kraft kommt aus der Hüftstreckung, nicht aus den Armen.
+        Hüfte zurück (Hinge), dann explosiv nach vorne schnappen – Gesäß anspannen. Russischer Swing (bis Brusthöhe)
+        ist schonender für die Schultern als der amerikanische Swing (über den Kopf).
+        <strong>Rücken fest</strong> – nie runden.
+      </p>
+      <div class="weight-tracker" onclick="event.stopPropagation()">
+        <div class="weight-tracker-label">⚖️ Gewicht tracken <span class="save-toast" id="toast-kb-swing">✓ Gespeichert</span></div>
+        <div class="weight-row">
+          <button class="weight-btn" onclick="adjustWeight('kb-swing', -2)">−</button>
+          <input class="weight-input" type="number" id="w-kb-swing" step="2" min="0" placeholder="—">
+          <button class="weight-btn" onclick="adjustWeight('kb-swing', 2)">+</button>
+          <span class="weight-unit">kg</span>
+          <button class="weight-save-btn" onclick="saveWeight('kb-swing')">✓ Speichern</button>
+        </div>
+        <div class="weight-history" id="hist-kb-swing"></div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=kettlebell+swing+technik+anleitung+deutsch+richtig" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. Single Leg Balance -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-purple">3</div>
+      <div class="exercise-title">
+        <div class="name">Single Leg Balance</div>
+        <div class="meta meta-purple">3 Sätze × 30 Sek./Seite · Balance-Trainer</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Augen zu = deutlich schwieriger.</strong> Erst mit offenen Augen sicher werden,
+        dann Augen schließen. Auf dem Balance-Trainer (weiche/instabile Unterlage) stehen –
+        das fordert das Sprunggelenk und den gesamten Stabilisierungsapparat.
+        Entsprechend der Sprunggelenk-Progression steigern.
+      </p>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=single+leg+balance+trainer+stabilitätstraining+sprunggelenk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 4. Farmers Carry -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-purple">4</div>
+      <div class="exercise-title">
+        <div class="name">Farmers Carry</div>
+        <div class="meta meta-purple">3 Sätze × 20 m · Dumbbells oder Kettlebells</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Rumpfstabilität.</strong> Schwere Gewichte in beiden Händen halten und gehen –
+        so aufrecht wie möglich, Schultern zurück und runter, Core angespannt.
+        Nicht die Hüfte schwingen lassen. Schwerer als du denkst – mit schwerem Gewicht starten.
+      </p>
+      <div class="weight-tracker" onclick="event.stopPropagation()">
+        <div class="weight-tracker-label">⚖️ Gewicht tracken (pro Hand) <span class="save-toast" id="toast-farmers-carry">✓ Gespeichert</span></div>
+        <div class="weight-row">
+          <button class="weight-btn" onclick="adjustWeight('farmers-carry', -2)">−</button>
+          <input class="weight-input" type="number" id="w-farmers-carry" step="2" min="0" placeholder="—">
+          <button class="weight-btn" onclick="adjustWeight('farmers-carry', 2)">+</button>
+          <span class="weight-unit">kg</span>
+          <button class="weight-save-btn" onclick="saveWeight('farmers-carry')">✓ Speichern</button>
+        </div>
+        <div class="weight-history" id="hist-farmers-carry"></div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=farmers+carry+farmers+walk+tutorial+anleitung" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 5. Bent-over Row -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-purple">5</div>
+      <div class="exercise-title">
+        <div class="name">Bent-over Row</div>
+        <div class="meta meta-purple">3 Sätze × 10 Wdh. · Langhantel</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Rücken &amp; Schussstärke.</strong> Vorgebeugt (ca. 45°), Rücken gerade.
+        Hantel nah am Körper nach oben ziehen – Ellenbogen bleiben eng am Körper.
+        Schulterblätter am Ende der Bewegung zusammenkneifen.
+        Nicht mit dem Rücken schwingen – die Kraft kommt aus dem Rücken, nicht aus dem Schwung.
+      </p>
+      <div class="weight-tracker" onclick="event.stopPropagation()">
+        <div class="weight-tracker-label">⚖️ Gewicht tracken <span class="save-toast" id="toast-bent-row">✓ Gespeichert</span></div>
+        <div class="weight-row">
+          <button class="weight-btn" onclick="adjustWeight('bent-row', -2.5)">−</button>
+          <input class="weight-input" type="number" id="w-bent-row" step="2.5" min="0" placeholder="—">
+          <button class="weight-btn" onclick="adjustWeight('bent-row', 2.5)">+</button>
+          <span class="weight-unit">kg</span>
+          <button class="weight-save-btn" onclick="saveWeight('bent-row')">✓ Speichern</button>
+        </div>
+        <div class="weight-history" id="hist-bent-row"></div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=bent+over+row+langhantel+rudern+anleitung+technik" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <!-- 6. Dead Bug -->
+  <div class="exercise-card" onclick="toggleCard(this)">
+    <div class="exercise-header">
+      <div class="exercise-number num-purple">6</div>
+      <div class="exercise-title">
+        <div class="name">Dead Bug</div>
+        <div class="meta meta-purple">3 Sätze × 8 Wdh./Seite · Matte</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="exercise-body">
+      <p class="tip">
+        <strong>Rumpfkontrolle.</strong> Auf dem Rücken, Arme gerade nach oben, Beine in 90/90-Position.
+        Immer Arm und Gegenbein gleichzeitig strecken – langsam und kontrolliert.
+        <strong>Lendenwirbelsäule bleibt auf dem Boden</strong>, nie abheben lassen.
+        Langsam ausatmen während der Bewegung.
+      </p>
+      <a class="yt-btn" href="https://www.youtube.com/results?search_query=dead+bug+übung+bauch+rumpf+anleitung+deutsch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Auf YouTube ansehen
+      </a>
+    </div>
+  </div>
+
+  <div class="info-box box-orange" style="margin-top:8px">
+    <div class="title">⚡ Danach – 5 Min.</div>
+    <p>Einbeiniger Stand auf Balance-Trainer</p>
+  </div>
+</div>
+
+
+<!-- ══════════ FREITAG ══════════ -->
+<div id="fr" class="day-section">
+  <div class="day-hero hero-orange">
+    <div class="label">Freitag</div>
+    <h2>Rollen-Trainer</h2>
+    <div class="sub">Länger-Intervalle – aerobe Basis &amp; Shift-Erholung</div>
+    <div class="badges">
+      <span class="badge">🚴 4–5 Intervalle</span>
+      <span class="badge">⏱ ca. 40–50 Min.</span>
+      <span class="badge">💨 85–90% HFmax</span>
+    </div>
+  </div>
+
+  <div class="info-box box-gray">
+    <div class="title">📱 Vorbereitung</div>
+    <p>MyWoosh öffnen · FTP prüfen · ERG-Modus an · Ausreichend trinken</p>
+  </div>
+
+  <div class="info-box box-blue">
+    <div class="title">💡 MyWoosh-Tipp</div>
+    <p>Workout-Typ: <strong>Sweet Spot oder Threshold</strong> wählen. Dauer ca. 40–50 Min. Kein kompletter Rennradplan – einzelne Einheit nutzen.</p>
+  </div>
+
+  <div class="section-heading">Intervall-Struktur</div>
+
+  <div class="interval-card">
+    <h3>3–4 Min. bei 85–90% HF / 3 Min. locker</h3>
+    <div class="desc">Verbessert aerobe Basis und Erholung zwischen Shifts</div>
+    <div class="interval-bar-wrap">
+      <div class="interval-seg seg-work" style="flex:210">🔥 3–4 Min.</div>
+      <div class="interval-seg seg-rest" style="flex:180">💤 3 Min.</div>
+    </div>
+    <div class="interval-legend">
+      <span><span class="legend-dot" style="background:#E67E22"></span>85–90% HFmax</span>
+      <span><span class="legend-dot" style="background:#ECF0F1;border:1px solid #bbb"></span>Locker (erholen)</span>
+    </div>
+    <div class="reps-row">
+      <span class="rep-chip">4–5 Wiederholungen</span>
+    </div>
+  </div>
+
+  <div class="info-box box-orange">
+    <div class="title">❤️ Herzfrequenz-Zonen</div>
+    <p>Maximale HF (ca.) = 220 − Alter<br>
+    Bei 45 Jahren: ~175 bpm → <strong>Zielbereich: 149–158 bpm</strong><br>
+    Pause wirklich locker halten – Erholung ist Teil des Trainings.</p>
+  </div>
+
+  <div class="info-box box-green">
+    <div class="title">⚡ Danach – 5 Min.</div>
+    <p>Einbeiniger Stand auf Balance-Trainer</p>
+  </div>
+</div>
+
+
+<!-- ══════════ SAMSTAG ══════════ -->
+<div id="sa" class="day-section">
+  <div class="day-hero hero-orange">
+    <div class="label">Samstag</div>
+    <h2>Rollen-Trainer</h2>
+    <div class="sub">Kurz-Intervalle oder locker – je nach Energie</div>
+    <div class="badges">
+      <span class="badge">🎯 Höre auf deinen Körper</span>
+    </div>
+  </div>
+
+  <div class="section-heading">Option wählen</div>
+
+  <div class="option-card">
+    <h3>⚡ Option A – Kurz-Intervalle</h3>
+    <p>Gleiche Struktur wie Dienstag: <strong>10–15 Sek. Vollgas / 50 Sek. locker × 10–12 Wdh.</strong><br><br>
+    → Wählen wenn du dich fit und erholt fühlst<br>
+    → Schlaf gut, Muskeln nicht mehr schwer</p>
+  </div>
+
+  <div class="option-card option-b">
+    <h3>🌊 Option B – Locker fahren</h3>
+    <p><strong>30–45 Min. bei 60–70% HFmax</strong> – entspannt und ohne Druck.<br><br>
+    → Wählen wenn du müde bist oder die Woche hart war<br>
+    → Aktive Regeneration – kein Leistungsdruck</p>
+  </div>
+
+  <div class="info-box box-green">
+    <div class="title">💡 Entscheidungshilfe</div>
+    <p>
+    ✅ <strong>Schlaf gut? Muskeln erholt?</strong> → Option A<br>
+    😴 <strong>Müde, schwere Beine, Stress?</strong> → Option B<br><br>
+    Im Zweifel immer Option B – nächste Woche wieder Option A.
+    </p>
+  </div>
+
+  <div class="info-box box-orange">
+    <div class="title">⚡ Danach (egal welche Option)</div>
+    <p>5 Min. einbeiniger Stand auf Balance-Trainer</p>
+  </div>
+</div>
+
+
+<!-- ══════════ SONNTAG ══════════ -->
+<div id="so" class="day-section">
+  <div class="day-hero hero-green">
+    <div class="label">Sonntag</div>
+    <h2>Ruhe &amp; Regeneration</h2>
+    <div class="sub">Heute: nichts müssen</div>
+    <div class="badges">
+      <span class="badge">😴 Pflichtpause</span>
+      <span class="badge">💚 Regeneration ist Training</span>
+    </div>
+  </div>
+
+  <div class="info-box box-green">
+    <div class="title">💚 Warum heute so wichtig ist</div>
+    <p>Muskeln reparieren sich in der Ruhe. Das Nervensystem erholt sich. Deine Explosivität für nächste Woche entsteht heute Nacht.</p>
+  </div>
+
+  <div class="section-heading">Heute gilt</div>
+
+  <div class="rest-item">
+    <div class="rest-icon">😴</div>
+    <div><h3>Schlafen priorisieren</h3><p>Das wichtigste Regenerationsmittel überhaupt. 7–9 Stunden anstreben.</p></div>
+  </div>
+  <div class="rest-item">
+    <div class="rest-icon">🥗</div>
+    <div><h3>Gut essen &amp; trinken</h3><p>Ausreichend Protein für die Muskelreparatur. Genug Wasser und Elektrolyte.</p></div>
+  </div>
+  <div class="rest-item">
+    <div class="rest-icon">🛁</div>
+    <div><h3>Aktive Entspannung</h3><p>Sauna, warmes Bad, leichtes Stretching – was sich gut anfühlt.</p></div>
+  </div>
+  <div class="rest-item">
+    <div class="rest-icon">🧠</div>
+    <div><h3>Mental abschalten</h3><p>Kein Schuldgefühl für die Pause. Nächste Woche startest du erholt.</p></div>
+  </div>
+
+  <div class="info-box box-orange">
+    <div class="title">⚡ Auch heute kurz</div>
+    <p>5 Min. einbeiniger Stand auf Balance-Trainer – täglich, auch am Ruhetag</p>
+  </div>
+</div>
+
+
+<div class="page-footer" id="footer-tip">
+  Schnelligkeit auf dem Eis = explosive Kraft + schnelle Erholung 🏒
+</div>
+
+<script>
+  // ── Navigation ───────────────────────────────────────────
+  function showDay(day) {
+    document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(day).classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => {
+      t.classList.remove('active');
+      if (t.dataset.day === day) t.classList.add('active');
+    });
+    const activeTab = document.querySelector('.tab.active');
+    if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const tips = {
+      overview: 'Schnelligkeit auf dem Eis = explosive Kraft + schnelle Erholung 🏒',
+      mo: '💪 Montag: Beine &amp; Explosivität – die Basis für Eisschnelligkeit',
+      di: '🚴 Dienstag: Vollgas für 10–15 Sek. – dann wirklich erholen',
+      mi: '🌿 Mittwoch: Regeneration ist Training – der Körper wächst in der Ruhe',
+      do: '💪 Donnerstag: Rumpfstabilität = bessere Schusspower &amp; Körperkontrolle',
+      fr: '🚴 Freitag: Aerobe Basis = schnellere Erholung zwischen den Shifts',
+      sa: '🎯 Samstag: Höre auf deinen Körper – heute kein Pflicht-Vollgas',
+      so: '😴 Sonntag: Schlaf gut. Nächste Woche rockst du die Offseason. 🏒',
+    };
+    document.getElementById('footer-tip').innerHTML = tips[day] || tips.overview;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCard(card) {
+    card.classList.toggle('open');
+  }
+
+  // ── Weight Tracking (localStorage) ───────────────────────
+  const LS_PREFIX = 'eis_w_';
+
+  function fmtDate(d) {
+    return d.getDate().toString().padStart(2,'0') + '.' +
+           (d.getMonth()+1).toString().padStart(2,'0') + '.' +
+           d.getFullYear().toString().slice(2);
+  }
+
+  function getData(key) {
+    try {
+      return JSON.parse(localStorage.getItem(LS_PREFIX + key)) || { entries: [] };
+    } catch(e) { return { entries: [] }; }
+  }
+
+  function setData(key, data) {
+    localStorage.setItem(LS_PREFIX + key, JSON.stringify(data));
+  }
+
+  function renderHistory(key) {
+    const el = document.getElementById('hist-' + key);
+    if (!el) return;
+    const data = getData(key);
+    if (!data.entries.length) {
+      el.innerHTML = '<span style="font-size:11px;color:var(--mid-gray)">Noch keine Einträge</span>';
+      return;
+    }
+    el.innerHTML = data.entries.slice(0, 5).map((e, i) =>
+      `<span class="history-chip ${i === 0 ? 'latest' : ''}">
+        <span class="hw">${e.weight} kg</span>&nbsp;<span style="opacity:.6;font-size:10px">${e.date}</span>
+      </span>`
+    ).join('');
+  }
+
+  function loadWeights() {
+    const keys = ['goblet-squat','bulgarian-split','duck-walk','rdl','kb-swing','farmers-carry','bent-row'];
+    keys.forEach(key => {
+      const data = getData(key);
+      const input = document.getElementById('w-' + key);
+      if (input && data.entries.length > 0) {
+        input.value = data.entries[0].weight;
+      }
+      renderHistory(key);
+    });
+  }
+
+  function adjustWeight(key, delta) {
+    const input = document.getElementById('w-' + key);
+    if (!input) return;
+    const current = parseFloat(input.value) || 0;
+    const next = Math.max(0, Math.round((current + delta) * 10) / 10);
+    input.value = next;
+  }
+
+  function saveWeight(key) {
+    const input = document.getElementById('w-' + key);
+    if (!input || input.value === '') return;
+    const weight = parseFloat(input.value);
+    if (isNaN(weight) || weight < 0) return;
+
+    const data = getData(key);
+    const today = fmtDate(new Date());
+
+    // Wenn heute schon ein Eintrag vorhanden, überschreiben
+    if (data.entries.length > 0 && data.entries[0].date === today) {
+      data.entries[0].weight = weight;
+    } else {
+      data.entries.unshift({ date: today, weight: weight });
+    }
+    // Max. 10 Einträge behalten
+    data.entries = data.entries.slice(0, 10);
+    setData(key, data);
+    renderHistory(key);
+
+    // Toast-Feedback anzeigen
+    const toast = document.getElementById('toast-' + key);
+    if (toast) {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+  }
+
+  // Beim Laden alle gespeicherten Gewichte einlesen
+  document.addEventListener('DOMContentLoaded', loadWeights);
+</script>
+</body>
+</html>
